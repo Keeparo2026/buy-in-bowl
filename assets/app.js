@@ -1549,6 +1549,7 @@
   }
 
   /* --- Trade tracker: points from players brought in by trade or waiver/free agency --- */
+  var ttTab = "all";
   function renderTrades() {
     var h = '<div class="wrap page trades-page">';
     h += '<div class="page-head"><h1 class="page-title">Trade Tracker</h1>' +
@@ -1578,44 +1579,63 @@
       '@media (max-width:640px){.tt-deals{grid-template-columns:1fr}.tt-bm,.tt-l,.tt-table th:first-child,.tt-table td:first-child{display:none}' +
       '.tt-s{display:inline}.tt-table th,.tt-table td{padding:.6rem .35rem;font-size:13px}.tt-table th,.tt-table th.num{font-size:11px;white-space:normal;line-height:1.25}.tt-table .mteam{display:none}.tt-table .tt-tot{font-size:15px}}' +
       '</style>';
-    ys.forEach(function (y) {
-      var tt = S[y].tradeTracker, done = (S[y].playoffs || {}).games && S[y].playoffs.games.some(function (g) { return g.round === "Final" && g.winner; });
-      h += '<section class="block"><h2 class="sec">' + y + (done ? "" : " &middot; through week " + esc(tt.throughWeek)) + "</h2>";
-      var rows = (tt.managers || []).map(function (r) { r.tot = (+r.ptsTrades || 0) + (+r.ptsPickups || 0); return r; })
-        .sort(function (a, b) { return b.tot - a.tot; });
-      h += '<div class="table-scroll"><table class="champs-table tt-table"><thead><tr><th class="num">#</th><th>Manager</th>' +
-        '<th class="num">Trades</th><th class="num">Pickups</th><th class="num"><span class="tt-l">Pts from trades</span><span class="tt-s">Trade pts</span></th><th class="num"><span class="tt-l">Pts from pickups</span><span class="tt-s">Pickup pts</span></th>' +
-        '<th class="num">Total</th><th class="tt-bm">Best move</th></tr></thead><tbody>';
-      rows.forEach(function (r, i) {
-        h += '<tr><td class="num">' + (i + 1) + "</td><td>" + who(r.m, r.team) + '</td><td class="num">' + r.trades +
-          '</td><td class="num">' + r.pickups + '</td><td class="num">' + num(r.ptsTrades, 1) + '</td><td class="num">' + num(r.ptsPickups, 1) +
-          '</td><td class="num"><span class="tt-tot">' + num(r.tot, 1) + '</span></td><td class="tt-bm">' +
-          (r.best && r.best.pts ? '<div class="tt-best">' + esc(r.best.name) + " <b>" + num(r.best.pts, 1) + "</b><small>via " + esc(r.best.via) + "</small></div>" : '<span class="hint">–</span>') +
-          "</td></tr>";
+    var tabOn = ttTab === "all" || ys.indexOf(+ttTab) === -1 ? "all" : +ttTab;
+    h += '<div class="tabs">' +
+      '<button type="button" class="tab' + (tabOn === "all" ? " on" : "") + '" data-tttab="all"><b>All-time</b><small>Every season</small></button>' +
+      ys.map(function (y) {
+        var ed = edition(y);
+        return '<button type="button" class="tab has-logo' + (tabOn === y ? " on" : "") + '" data-tttab="' + y + '">' + seasonLogo(y, "tab-logo") +
+          '<span class="tab-txt"><b>' + y + "</b><small>Buy-In Bowl" + (ed ? ' <span class="rn">' + ed + "</span>" : "") + "</small></span></button>";
+      }).join("") + "</div>";
+    var show = tabOn === "all" ? ys : [tabOn], agg = {}, deals = [];
+    show.forEach(function (y) {
+      var tt = S[y].tradeTracker;
+      (tt.managers || []).forEach(function (r) {
+        var a = agg[r.m] || (agg[r.m] = { m: r.m, team: r.team, y: y, trades: 0, pickups: 0, ptsTrades: 0, ptsPickups: 0, best: null, seasons: 0 });
+        a.trades += r.trades; a.pickups += r.pickups; a.ptsTrades += +r.ptsTrades || 0; a.ptsPickups += +r.ptsPickups || 0; a.seasons++;
+        if (+y >= +a.y) { a.team = r.team; a.y = y; }
+        if (r.best && (!a.best || r.best.pts > a.best.pts)) a.best = { name: r.best.name, pts: r.best.pts, via: r.best.via, y: y };
       });
-      h += "</tbody></table></div>";
-      var deals = (tt.deals || []).slice().sort(function (a, b) { return b.week - a.week; });
-      if (deals.length) {
-        h += '<h3 class="sub" style="margin:22px 0 0;font-size:15px">All ' + deals.length + " trades</h3><div class=\"tt-deals\">";
-        deals.forEach(function (d) {
-          var sides = d.sides.map(function (s) { s.pts = s.got.reduce(function (t, p) { return t + (+p[2] || 0); }, 0); return s; });
-          var top = Math.max.apply(null, sides.map(function (s) { return s.pts; }));
-          var low = Math.min.apply(null, sides.map(function (s) { return s.pts; }));
-          h += '<div class="tt-deal"><div class="tt-wk">Week ' + esc(d.week) + "</div>";
-          sides.forEach(function (s) {
-            var win = s.pts === top && top > low;
-            h += '<div class="tt-side' + (win ? " win" : "") + '"><div style="flex:1;min-width:0">' + who(s.m, s.team) +
-              '<div class="tt-got">Got ' + s.got.map(function (p) {
-                return "<span>" + esc(p[0]) + (p[1] ? " <small>" + esc(p[1]) + "</small>" : "") + " <b>" + num(p[2], 1) + "</b></span>";
-              }).join(", ") + "</div></div>" +
-              '<div class="tt-pts">' + num(s.pts, 1) + '<span class="tt-tag">' + (win ? "Won by " + num(top - low, 1) : top === low ? "Even" : "") + "</span></div></div>";
-          });
-          h += "</div>";
+      (tt.deals || []).forEach(function (d) { deals.push({ y: y, week: d.week, sides: d.sides }); });
+    });
+    var latest = ys[0], tt0 = S[latest].tradeTracker;
+    var done0 = ((S[latest].playoffs || {}).games || []).some(function (g) { return g.round === "Final" && g.winner; });
+    var note = done0 ? "" : (tabOn === "all" ? latest + " through week " + tt0.throughWeek : tabOn === latest ? "Through week " + tt0.throughWeek : "");
+    var rows = Object.keys(agg).map(function (k) { var r = agg[k]; r.tot = r.ptsTrades + r.ptsPickups; return r; })
+      .sort(function (a, b) { return b.tot - a.tot; });
+    h += '<section class="block"><h2 class="sec">' + (tabOn === "all" ? "Every season" : tabOn) + (note ? " &middot; " + esc(note.charAt(0).toLowerCase() === "t" ? note : note) : "") + "</h2>";
+    h += '<div class="table-scroll"><table class="champs-table tt-table"><thead><tr><th class="num">#</th><th>Manager</th>' +
+      '<th class="num">Trades</th><th class="num">Pickups</th><th class="num"><span class="tt-l">Pts from trades</span><span class="tt-s">Trade pts</span></th><th class="num"><span class="tt-l">Pts from pickups</span><span class="tt-s">Pickup pts</span></th>' +
+      '<th class="num">Total</th><th class="tt-bm">Best move</th></tr></thead><tbody>';
+    rows.forEach(function (r, i) {
+      h += '<tr><td class="num">' + (i + 1) + "</td><td>" + who(r.m, r.team) + '</td><td class="num">' + r.trades +
+        '</td><td class="num">' + r.pickups + '</td><td class="num">' + num(r.ptsTrades, 1) + '</td><td class="num">' + num(r.ptsPickups, 1) +
+        '</td><td class="num"><span class="tt-tot">' + num(r.tot, 1) + '</span></td><td class="tt-bm">' +
+        (r.best && r.best.pts ? '<div class="tt-best">' + esc(r.best.name) + " <b>" + num(r.best.pts, 1) + "</b><small>via " + esc(r.best.via) +
+          (tabOn === "all" ? ", " + r.best.y : "") + "</small></div>" : '<span class="hint">–</span>') + "</td></tr>";
+    });
+    h += "</tbody></table></div>";
+    deals.sort(function (a, b) { return b.y - a.y || b.week - a.week; });
+    if (deals.length) {
+      h += '<h3 class="sub" style="margin:22px 0 0;font-size:15px">All ' + deals.length + " trades</h3><div class=\"tt-deals\">";
+      deals.forEach(function (d) {
+        var sides = d.sides.map(function (s) { s.pts = s.got.reduce(function (t, p) { return t + (+p[2] || 0); }, 0); return s; });
+        var top = Math.max.apply(null, sides.map(function (s) { return s.pts; }));
+        var low = Math.min.apply(null, sides.map(function (s) { return s.pts; }));
+        h += '<div class="tt-deal"><div class="tt-wk">' + (tabOn === "all" ? d.y + " &middot; " : "") + "Week " + esc(d.week) + "</div>";
+        sides.forEach(function (s) {
+          var win = s.pts === top && top > low;
+          h += '<div class="tt-side' + (win ? " win" : "") + '"><div style="flex:1;min-width:0">' + who(s.m, s.team) +
+            '<div class="tt-got">Got ' + s.got.map(function (p) {
+              return "<span>" + esc(p[0]) + (p[1] ? " <small>" + esc(p[1]) + "</small>" : "") + " <b>" + num(p[2], 1) + "</b></span>";
+            }).join(", ") + "</div></div>" +
+            '<div class="tt-pts">' + num(s.pts, 1) + '<span class="tt-tag">' + (win ? "Won by " + num(top - low, 1) : top === low ? "Even" : "") + "</span></div></div>";
         });
         h += "</div>";
-      } else h += '<p class="hint">No trades this season.</p>';
-      h += "</section>";
-    });
+      });
+      h += "</div>";
+    } else h += '<p class="hint">No trades this season.</p>';
+    h += "</section>";
     h += '<p class="hint">Points count only in weeks the player was in the starting lineup (not bench or IR) for the manager who brought him in, ' +
       "and stop once he was dropped or traded away. Pickups are waiver claims and free-agent adds. Playoff weeks count only for teams still alive in the winners' bracket.</p>";
     return h + "</div>";
@@ -3086,6 +3106,9 @@
 
     var dy = el.closest("[data-dyear]");
     if (dy) { e.preventDefault(); dYear = +dy.getAttribute("data-dyear"); render(current, true); return; }
+
+    var ttb = el.closest("[data-tttab]");
+    if (ttb) { e.preventDefault(); ttTab = ttb.getAttribute("data-tttab"); render("trades", true); return; }
 
     var tab = el.closest("[data-mtab]");
     if (tab) {
