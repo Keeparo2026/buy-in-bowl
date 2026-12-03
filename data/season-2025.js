@@ -373,6 +373,53 @@ window.SEASONS[2025] = {
       ]
     }
   ],
+  /* Trade tracker: players a manager brought in (trade or waiver/free agent) and the points they scored
+     in that manager's starting lineup until dropped or traded away. Playoff weeks count only while alive. */
+  tradeTracker: {
+    throughWeek: 17,
+    managers: [
+      { m: "gin", team: "Gin&Jukes", trades: 7, pickups: 51, ptsTrades: 581.26, ptsPickups: 499.78, best: { name: "Jaylen Warren", pts: 139.4, via: "trade" } },
+      { m: "dinner", team: "Take Me To Dinner First", trades: 2, pickups: 28, ptsTrades: 165.1, ptsPickups: 527.44, best: { name: "Derrick Henry", pts: 123.7, via: "trade" } },
+      { m: "td", team: "Touchdown Domination", trades: 0, pickups: 24, ptsTrades: 0, ptsPickups: 464.3, best: { name: "Jason Myers", pts: 159, via: "pickup" } },
+      { m: "twerk", team: "Twerk", trades: 0, pickups: 10, ptsTrades: 0, ptsPickups: 252.2, best: { name: "Texans D/ST", pts: 125, via: "pickup" } },
+      { m: "nathan", team: "David hat grosse manschaft", trades: 2, pickups: 22, ptsTrades: 262.16, ptsPickups: 540.82, best: { name: "Rashee Rice", pts: 115, via: "trade" } },
+      { m: "ceedee", team: "Cee Dees TeeDees", trades: 3, pickups: 91, ptsTrades: 120.72, ptsPickups: 648.4, best: { name: "Joe Burrow", pts: 68.6, via: "trade" } },
+      { m: "jason", team: "Gamble Play Jason", trades: 0, pickups: 28, ptsTrades: 0, ptsPickups: 641.46, best: { name: "Drake Maye", pts: 222.5, via: "pickup" } },
+      { m: "tush", team: "TUSH PUSH", trades: 0, pickups: 18, ptsTrades: 0, ptsPickups: 383.64, best: { name: "Rico Dowdle", pts: 117.5, via: "pickup" } },
+      { m: "johannes", team: "Handegg United", trades: 4, pickups: 60, ptsTrades: 37, ptsPickups: 888.98, best: { name: "Javonte Williams", pts: 190.8, via: "pickup" } },
+      { m: "hutmess", team: "HutMessXpress", trades: 0, pickups: 13, ptsTrades: 0, ptsPickups: 395.1, best: { name: "Jaguars D/ST", pts: 91, via: "pickup" } }
+    ],
+    deals: [
+      { week: 12, sides: [
+        { m: "gin", team: "Gin&Jukes", got: [["Wan'Dale Robinson", "WR", 3.7]] },
+        { m: "johannes", team: "Handegg United", got: [["Kimani Vidal", "RB", 0]] } ] },
+      { week: 12, sides: [
+        { m: "dinner", team: "Take Me To Dinner First", got: [["DJ Moore", "WR", 0], ["Brock Bowers", "TE", 41.4]] },
+        { m: "johannes", team: "Handegg United", got: [["Stefon Diggs", "WR", 26.2]] } ] },
+      { week: 12, sides: [
+        { m: "gin", team: "Gin&Jukes", got: [["Kenneth Walker III", "RB", 23.8], ["Bucky Irving", "RB", 29.8]] },
+        { m: "ceedee", team: "Cee Dees TeeDees", got: [["Dalton Kincaid", "TE", 12.1], ["Joe Burrow", "QB", 68.6], ["Tetairoa McMillan", "WR", 21.3]] } ] },
+      { week: 10, sides: [
+        { m: "gin", team: "Gin&Jukes", got: [["Joe Flacco", "QB", 10.86]] },
+        { m: "johannes", team: "Handegg United", got: [["Wan'Dale Robinson", "WR", 9.2]] } ] },
+      { week: 9, sides: [
+        { m: "gin", team: "Gin&Jukes", got: [["Bo Nix", "QB", 0], ["Kimani Vidal", "RB", 22.5], ["George Pickens", "WR", 108.2], ["George Kittle", "TE", 104.8]] },
+        { m: "ceedee", team: "Cee Dees TeeDees", got: [["Harold Fannin Jr.", "TE", 0], ["Alvin Kamara", "RB", 2.5], ["Christian Watson", "WR", 0], ["Jayden Daniels", "QB", 16.22]] } ] },
+      { week: 7, sides: [
+        { m: "gin", team: "Gin&Jukes", got: [["Quentin Johnston", "WR", 10]] },
+        { m: "johannes", team: "Handegg United", got: [["DJ Moore", "WR", 0], ["Nick Chubb", "RB", 1.6]] } ] },
+      { week: 7, sides: [
+        { m: "nathan", team: "David hat grosse manschaft", got: [["Rashee Rice", "WR", 115], ["Breece Hall", "RB", 87.86]] },
+        { m: "ceedee", team: "Cee Dees TeeDees", got: [["Bucky Irving", "RB", 0]] } ] },
+      { week: 6, sides: [
+        { m: "gin", team: "Gin&Jukes", got: [["Davante Adams", "WR", 128.2]] },
+        { m: "dinner", team: "Take Me To Dinner First", got: [["Derrick Henry", "RB", 123.7]] } ] },
+      { week: 5, sides: [
+        { m: "gin", team: "Gin&Jukes", got: [["Jaylen Warren", "RB", 139.4]] },
+        { m: "nathan", team: "David hat grosse manschaft", got: [["Ladd McConkey", "WR", 59.3]] } ] }
+    ]
+  }, // end tradeTracker
+
   trades: [],
   awards: [],
   /* Straight from the group chat: only the funny stuff and the blunders.
