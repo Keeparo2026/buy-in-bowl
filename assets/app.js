@@ -1373,6 +1373,98 @@
     return i > 0 ? n.charAt(0) + ". " + n.slice(i + 1) : n;
   }
 
+  /* --- Draft board "play": every drafted player flies to the team that has him now --- */
+  var dNow = false;
+  function pkey(name, pos) {
+    var n = String(name || "").trim().toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\.?$/, "").replace(/[^a-z0-9]/g, "");
+    return n + "|" + String(pos || "").split(" ")[0];
+  }
+  function nowBoard(y) {
+    var s = S[y], d = s.draftBoard, rn = s.rosterNow, n = d.order.length, drafted = {};
+    var ord = { QB: 0, RB: 1, WR: 2, TE: 3, K: 4, DEF: 5 };
+    d.order.forEach(function (id, slot) {
+      (d.picks[id] || []).forEach(function (p, r) {
+        if (p && has(p[0])) drafted[pkey(p[0], p[1])] = { m: id, overall: r * n + (r % 2 ? n - slot : slot + 1) };
+      });
+    });
+    var cols = d.order.map(function (id) {
+      return ((rn.teams || {})[id] || []).map(function (p) {
+        var k = pkey(p[0], p[1]), pos = String(p[1] || "").split(" ")[0];
+        return { p: p, k: k, pos: pos, dr: drafted[k] };
+      }).sort(function (a, b) {
+        return ((ord[a.pos] === undefined ? 9 : ord[a.pos]) - (ord[b.pos] === undefined ? 9 : ord[b.pos])) ||
+          ((a.dr ? a.dr.overall : 999) - (b.dr ? b.dr.overall : 999));
+      });
+    });
+    var rows = cols.reduce(function (m, c) { return Math.max(m, c.length); }, 0);
+    var h = '<div class="table-scroll dr-scroll"><table class="dr-board dr-now"><thead><tr><th class="dr-rh"></th>';
+    d.order.forEach(function (id) {
+      var m = mgr(id);
+      h += '<th data-profile="' + esc(id) + '">' + (has(m.face) ? '<img src="' + esc(m.face) + '" alt="">' : "") +
+        "<span>" + esc(m.name || id) + "</span></th>";
+    });
+    h += "</tr></thead><tbody>";
+    for (var r = 0; r < rows; r++) {
+      h += '<tr><th class="dr-rh"></th>';
+      cols.forEach(function (c, ci) {
+        var x = c[r], id = d.order[ci];
+        if (!x) { h += '<td class="dr-cell dr-gap"></td>'; return; }
+        var how = !x.dr ? "added" : x.dr.m === id ? "#" + x.dr.overall : "from " + (mgr(x.dr.m).name || x.dr.m);
+        h += '<td class="dr-cell p-' + esc(x.pos) + (x.dr && x.dr.m === id ? "" : " dr-moved") + '" data-k="' + esc(x.k) + '" title="' +
+          esc(x.p[0]) + " &middot; " + esc(x.p[1]) + '"><b>' + esc(shortName(x.p[0], x.p[1])) + "</b><small>" + esc(x.pos) + " &middot; " + esc(how) + "</small></td>";
+      });
+      h += "</tr>";
+    }
+    return h + "</tbody></table></div>";
+  }
+  function dPlay() {
+    var old = document.querySelector(".dr-board"), sc = document.querySelector(".dr-scroll");
+    if (!old) return;
+    var sl = sc ? sc.scrollLeft : 0, start = {};
+    old.querySelectorAll("td[data-k]").forEach(function (td) {
+      start[td.getAttribute("data-k")] = { r: td.getBoundingClientRect(), cls: td.className, html: td.innerHTML };
+    });
+    dNow = !dNow;
+    render("drafts", true);
+    var nb = document.querySelector(".dr-board"), nsc = document.querySelector(".dr-scroll");
+    if (nsc) nsc.scrollLeft = sl;
+    if (!nb || !nb.animate || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var seen = {}, ease = "cubic-bezier(.2,.75,.2,1)";
+    nb.querySelectorAll("td[data-k]").forEach(function (td) {
+      var k = td.getAttribute("data-k"), s0 = start[k], e = td.getBoundingClientRect();
+      seen[k] = 1;
+      if (s0) {
+        var dx = s0.r.left - e.left, dy = s0.r.top - e.top;
+        if (Math.abs(dx) + Math.abs(dy) < 1) return;
+        td.style.position = "relative"; td.style.zIndex = 3;
+        var a = td.animate([{ transform: "translate(" + dx + "px," + dy + "px)", boxShadow: "0 10px 24px rgba(0,0,0,.18)" },
+          { transform: "translate(" + dx * 0.5 + "px," + (dy * 0.5 - 24) + "px) scale(1.06)", boxShadow: "0 16px 30px rgba(0,0,0,.2)", offset: 0.5 },
+          { transform: "none", boxShadow: "0 0 0 rgba(0,0,0,0)" }],
+          { duration: 1100, delay: 350 + Math.random() * 500, easing: ease, fill: "backwards" });
+        a.onfinish = function () { td.style.zIndex = ""; td.style.position = ""; };
+      } else {
+        td.animate([{ transform: "translateY(-60px) scale(.5) rotate(-8deg)", opacity: 0 }, { transform: "none", opacity: 1 }],
+          { duration: 700, delay: 1300 + Math.random() * 600, easing: ease, fill: "backwards" });
+      }
+    });
+    var ov = document.createElement("div");
+    ov.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:60;overflow:hidden";
+    var any = false;
+    Object.keys(start).forEach(function (k) {
+      if (seen[k]) return;
+      any = true;
+      var s0 = start[k], c = document.createElement("div");
+      c.className = s0.cls; c.innerHTML = s0.html;
+      c.style.cssText = "position:absolute;box-sizing:border-box;margin:0;left:" + s0.r.left + "px;top:" + s0.r.top + "px;width:" + s0.r.width + "px;height:" + s0.r.height + "px";
+      ov.appendChild(c);
+      var dir = s0.r.left + s0.r.width / 2 < window.innerWidth / 2 ? -1 : 1;
+      c.animate([{ transform: "none", opacity: 1 },
+        { transform: "translate(" + dir * (window.innerWidth * 0.6) + "px," + (120 + Math.random() * 160) + "px) rotate(" + dir * (20 + Math.random() * 25) + "deg)", opacity: 0 }],
+        { duration: 900, delay: Math.random() * 350, easing: "cubic-bezier(.55,0,.8,.4)", fill: "both" });
+    });
+    if (any) { document.body.appendChild(ov); setTimeout(function () { ov.remove(); }, 1500); }
+  }
+
   function renderDrafts() {
     var ys = draftYears();
     var h = '<div class="wrap page">';
@@ -1410,7 +1502,9 @@
     h += '<section class="block"><h2 class="sec">Board</h2>';
     h += '<div class="dr-legend">' + ["QB", "RB", "WR", "TE", "K", "DEF"].map(function (p) {
       return '<span class="dr-p p-' + p + '">' + p + "</span>";
-    }).join("") + "<span>Snake draft, " + rounds + " rounds</span></div>";
+    }).join("") + (dNow && s.rosterNow ? "<span>Rosters today, " + esc(s.rosterNow.asOf || "") + ". Outlined: not drafted by that team</span>" : "<span>Snake draft, " + rounds + " rounds</span>") +
+      (s.rosterNow ? '<button type="button" class="dr-play" data-dplay>' + (dNow ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>Back to the draft' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Play: draft to today') + "</button>" : "") + "</div>";
+    if (dNow && s.rosterNow) return h + nowBoard(dYear) + "</section></div>";
     h += '<div class="table-scroll dr-scroll"><table class="dr-board"><thead><tr><th class="dr-rh">Rd</th>';
     d.order.forEach(function (id) {
       var m = mgr(id);
@@ -1427,7 +1521,7 @@
         if (!has(p[0])) {
           h += '<td class="dr-cell empty" title="Pick ' + overall + '"><i>Missed</i><small>#' + overall + "</small></td>";
         } else {
-          h += '<td class="dr-cell p-' + esc(pos) + '" title="' + esc(p[0]) + " &middot; " + esc(p[1]) + " &middot; pick " + overall + '">' +
+          h += '<td class="dr-cell p-' + esc(pos) + '" data-k="' + esc(pkey(p[0], p[1])) + '" title="' + esc(p[0]) + " &middot; " + esc(p[1]) + " &middot; pick " + overall + '">' +
             "<b>" + esc(shortName(p[0], p[1])) + "</b><small>" + esc(pos) + " &middot; #" + overall + "</small></td>";
         }
       });
@@ -3135,7 +3229,8 @@
     if (sf) { e.preventDefault(); var f = sf.getAttribute("data-stfocus"); stFocus = stFocus === f ? null : f; render(current, true); return; }
 
     var dy = el.closest("[data-dyear]");
-    if (dy) { e.preventDefault(); dYear = +dy.getAttribute("data-dyear"); render(current, true); return; }
+    if (dy) { e.preventDefault(); dYear = +dy.getAttribute("data-dyear"); dNow = false; render(current, true); return; }
+    if (el.closest("[data-dplay]")) { e.preventDefault(); dPlay(); return; }
 
     var ttb = el.closest("[data-tttab]");
     if (ttb) { e.preventDefault(); ttTab = ttb.getAttribute("data-tttab"); render("trades", true); return; }
