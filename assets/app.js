@@ -1574,7 +1574,7 @@
       '.tt-side .cwho{flex:1;min-width:0}.tt-got{font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.5}' +
       '.tt-got span{white-space:nowrap}.tt-got b{font-weight:600;color:var(--ink)}' +
       '.tt-pts{flex:none;text-align:right;font-family:var(--display);font-size:20px;letter-spacing:.02em;color:var(--ink-2)}' +
-      '.tt-side.win .tt-pts{color:var(--accent-deep)}.tt-tag{display:block;font-family:inherit;font-size:10px;font-weight:600;letter-spacing:0;color:var(--accent-deep)}' +
+      '.tt-side.win .tt-pts{color:var(--accent-deep)}.tt-tag{display:block;font-family:var(--font);font-size:10px;font-weight:600;letter-spacing:0;color:var(--accent-deep)}' +
       '.tt-side:not(.win) .tt-tag{color:var(--muted)}' +
       '@media (max-width:640px){.tt-deals{grid-template-columns:1fr}.tt-bm,.tt-l,.tt-table th:first-child,.tt-table td:first-child{display:none}' +
       '.tt-s{display:inline}.tt-table th,.tt-table td{padding:.6rem .35rem;font-size:13px}.tt-table th,.tt-table th.num{font-size:11px;white-space:normal;line-height:1.25}.tt-table .mteam{display:none}.tt-table .tt-tot{font-size:15px}}' +
@@ -1616,7 +1616,7 @@
     });
     h += "</tbody></table></div>";
     deals.sort(function (a, b) { return b.y - a.y || b.week - a.week; });
-    if (deals.length) {
+    if (tabOn !== "all" && deals.length) {
       h += '<h3 class="sub" style="margin:22px 0 0;font-size:15px">All ' + deals.length + " trades</h3><div class=\"tt-deals\">";
       deals.forEach(function (d) {
         var sides = d.sides.map(function (s) { s.pts = s.got.reduce(function (t, p) { return t + (+p[2] || 0); }, 0); return s; });
@@ -1634,7 +1634,7 @@
         h += "</div>";
       });
       h += "</div>";
-    } else h += '<p class="hint">No trades this season.</p>';
+    } else if (tabOn !== "all") h += '<p class="hint">No trades this season.</p>';
     h += "</section>";
     h += '<p class="hint">Points count only in weeks the player was in the starting lineup (not bench or IR) for the manager who brought him in, ' +
       "and stop once he was dropped or traded away. Pickups are waiver claims and free-agent adds. Playoff weeks count only for teams still alive in the winners' bracket.</p>";
@@ -3005,7 +3005,7 @@
       '<div class="hh-mid"><div class="hh-score"><span class="' + (wa > wb ? "lead" : "") + '">' + wa + "</span><i>–</i>" +
       '<span class="' + (wb > wa ? "lead" : "") + '">' + wb + "</span></div>" +
       (t ? '<div class="hh-tie">' + t + (t === 1 ? " tie" : " ties") + "</div>" : "") +
-      '<button type="button" class="hh-swap" data-h2h-swap aria-label="Swap sides">⇄</button></div>' +
+      '<button type="button" class="hh-swap" data-h2h-swap aria-label="Swap sides"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></button></div>' +
       side(B, "b", h2hA, "r") + "</div>";
 
     if (next) h += '<p class="hh-next">They meet again in Week ' + next + "." + "</p>";
