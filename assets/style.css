@@ -1507,3 +1507,12 @@ body::after {
 
 /* H2H swap button: centred icon */
 .hh-swap { display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1; }
+
+/* Dealmaker (best trades + pickups) and wooden spoon (last place) of a completed season */
+.deal, .spoon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.12em; flex: none; }
+.tk.won .deal { width: 0.85em; height: 0.85em; stroke: var(--accent); }
+.crew-badge .deal, .crew-badge .spoon { width: 0.95rem; height: 0.95rem; stroke: #fff; }
+.crew-badge.deal-badge { background: var(--accent-deep); box-shadow: 0 4px 12px rgba(126, 88, 15, 0.3); }
+.crew-badge.spoon-badge { background: #8A6A4A; box-shadow: 0 4px 12px rgba(80, 56, 32, 0.3); }
+.sp-honors .deal, .sp-honors .spoon { width: 0.95rem; height: 0.95rem; }
+.sp-honors span:has(.spoon) { background: rgba(138, 106, 74, 0.12); color: #6B4F33; }
