@@ -115,17 +115,40 @@
       '<path d="M12 11.9l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg>';
   }
 
+  function dealSvg() {
+    return '<svg class="deal" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path d="M17 2.5l4 4-4 4"/><path d="M3 11.5v-1a4 4 0 0 1 4-4h14"/>' +
+      '<path d="M7 21.5l-4-4 4-4"/><path d="M21 12.5v1a4 4 0 0 1-4 4H3"/></svg>';
+  }
+  /* Wooden spoon: last place of a completed season */
+  function spoonSvg() {
+    return '<svg class="spoon" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<ellipse cx="16.2" cy="7.8" rx="3" ry="5" transform="rotate(45 16.2 7.8)" fill="currentColor"/>' +
+      '<path d="M13.3 10.7L3.5 20.5"/></svg>';
+  }
+  /* Dealmaker: most points from trades + pickups, awarded once a season is complete */
+  function dealLeader(y) {
+    var s = S[y] || {}, tt = s.tradeTracker;
+    if (!tt || !s.champion || !(tt.managers || []).length) return null;
+    return tt.managers.slice().sort(function (a, b) {
+      return ((+b.ptsTrades || 0) + (+b.ptsPickups || 0)) - ((+a.ptsTrades || 0) + (+a.ptsPickups || 0));
+    })[0].m;
+  }
   /* Titles and points medals per manager, optionally only up to a year */
   function honors(upto) {
     var out = {};
     years().forEach(function (y) {
       if (upto && y > upto) return;
       var s = S[y], c = s.champion, pl = s.pointsLeader;
-      if (c && c.manager) (out[c.manager] = out[c.manager] || { t: 0, m: 0 }).t++;
+      if (c && c.manager) (out[c.manager] = out[c.manager] || { t: 0, m: 0, d: 0, l: 0 }).t++;
       if (pl && (pl.manager || pl.team)) {
         var id = pl.manager || teamManager(y, pl.team);
-        if (id) (out[id] = out[id] || { t: 0, m: 0 }).m++;
+        if (id) (out[id] = out[id] || { t: 0, m: 0, d: 0, l: 0 }).m++;
       }
+      var dl = dealLeader(y);
+      if (dl) (out[dl] = out[dl] || { t: 0, m: 0, d: 0, l: 0 }).d++;
+      var lp = s.lastPlace;
+      if (lp && lp.manager) (out[lp.manager] = out[lp.manager] || { t: 0, m: 0, d: 0, l: 0 }).l++;
     });
     return out;
   }
@@ -311,7 +334,7 @@
     var dot = '<i class="tkdot"></i>', top = [], bot = [], nb = 0;
     names.forEach(function (t) {
       var m = mgr(mgrOf[t]) || {}, hn = hon[mgrOf[t]] || { t: 0, m: 0 }, r = st[t];
-      var deco = (hn.t ? trophySvg() : "") + (hn.m ? medalSvg() : "");
+      var deco = (hn.t ? trophySvg() : "") + (hn.m ? medalSvg() : "") + (hn.d ? dealSvg() : "");
       var jer = has(m.avatar) ? '<img class="tk-jer" src="' + esc(m.avatar) + '" alt="" loading="lazy">' : "";
       top.push('<span class="tk' + (deco ? " won" : "") + '" data-profile="' + esc(mgrOf[t]) + '">' + jer + esc(t) + deco +
         (r ? "<b>" + r.rank + "</b>" : "") + "</span>");
@@ -342,10 +365,12 @@
   }
 
   function crewBadges(hn) {
-    if (!hn || (!hn.t && !hn.m)) return "";
+    if (!hn || (!hn.t && !hn.m && !hn.d && !hn.l)) return "";
     var b = '<span class="crew-badges">';
     if (hn.t) b += '<span class="crew-badge">' + trophySvg() + (hn.t > 1 ? "<b>" + hn.t + "</b>" : "") + "</span>";
     if (hn.m) b += '<span class="crew-badge medal-badge">' + medalSvg() + (hn.m > 1 ? "<b>" + hn.m + "</b>" : "") + "</span>";
+    if (hn.d) b += '<span class="crew-badge deal-badge">' + dealSvg() + (hn.d > 1 ? "<b>" + hn.d + "</b>" : "") + "</span>";
+    if (hn.l) b += '<span class="crew-badge spoon-badge">' + spoonSvg() + (hn.l > 1 ? "<b>" + hn.l + "</b>" : "") + "</span>";
     return b + "</span>";
   }
 
@@ -479,7 +504,9 @@
       if (s.champion && s.champion.manager === id) hon.push(trophySvg() + "Champion " + y);
       var pl = s.pointsLeader;
       if (pl && (pl.manager === id || (pl.team && teamManager(y, pl.team) === id))) hon.push(medalSvg() + "Most points " + y);
+      if (dealLeader(y) === id) hon.push(dealSvg() + "Dealmaker " + y);
       if (s.runnerUp && (s.runnerUp.manager === id || teamManager(y, s.runnerUp.team) === id)) hon.push('<span class="dot silver"></span>Runner-up ' + y);
+      if (s.lastPlace && s.lastPlace.manager === id) hon.push(spoonSvg() + "Last place " + y);
     });
 
     /* current season line */
@@ -1566,7 +1593,7 @@
     };
     h += '<style>' +
       '.tt-table td.num,.tt-table th.num{white-space:nowrap}.tt-table .tt-tot{font-family:var(--display);font-size:17px;letter-spacing:.02em;color:var(--accent-deep)}' +
-      '.tt-s{display:none}.tt-best{font-size:12px;color:var(--ink-2);white-space:nowrap}.tt-best small{display:block;color:var(--muted);font-size:11px}' +
+      '.tt-dm{display:inline-flex;gap:2px;margin-left:6px;color:var(--accent);vertical-align:-1px}.tt-dm .deal{width:15px;height:15px}.tt-s{display:none}.tt-best{font-size:12px;color:var(--ink-2);white-space:nowrap}.tt-best small{display:block;color:var(--muted);font-size:11px}' +
       '.tt-deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:12px}' +
       '.tt-deal{background:var(--card);border:1px solid var(--line);border-radius:var(--r,16px);padding:12px 14px 6px}' +
       '.tt-wk{font-size:11px;font-weight:600;color:var(--muted);margin-bottom:6px}' +
@@ -1607,10 +1634,12 @@
     h += '<div class="table-scroll"><table class="champs-table tt-table"><thead><tr><th class="num">#</th><th>Manager</th>' +
       '<th class="num">Trades</th><th class="num">Pickups</th><th class="num"><span class="tt-l">Pts from trades</span><span class="tt-s">Trade pts</span></th><th class="num"><span class="tt-l">Pts from pickups</span><span class="tt-s">Pickup pts</span></th>' +
       '<th class="num">Total</th><th class="tt-bm">Best move</th></tr></thead><tbody>';
+    var dw = {};
+    show.forEach(function (y) { var d = dealLeader(y); if (d) dw[d] = (dw[d] || 0) + 1; });
     rows.forEach(function (r, i) {
       h += '<tr><td class="num">' + (i + 1) + "</td><td>" + who(r.m, r.team) + '</td><td class="num">' + r.trades +
         '</td><td class="num">' + r.pickups + '</td><td class="num">' + num(r.ptsTrades, 1) + '</td><td class="num">' + num(r.ptsPickups, 1) +
-        '</td><td class="num"><span class="tt-tot">' + num(r.tot, 1) + '</span></td><td class="tt-bm">' +
+        '</td><td class="num"><span class="tt-tot">' + num(r.tot, 1) + '</span>' + (dw[r.m] ? '<span class="tt-dm" title="Dealmaker">' + new Array(dw[r.m] + 1).join(dealSvg()) + "</span>" : "") + '</td><td class="tt-bm">' +
         (r.best && r.best.pts ? '<div class="tt-best">' + esc(r.best.name) + " <b>" + num(r.best.pts, 1) + "</b><small>via " + esc(r.best.via) +
           (tabOn === "all" ? ", " + r.best.y : "") + "</small></div>" : '<span class="hint">–</span>') + "</td></tr>";
     });
@@ -1636,6 +1665,7 @@
       h += "</div>";
     } else if (tabOn !== "all") h += '<p class="hint">No trades this season.</p>';
     h += "</section>";
+    h += '<p class="hint">' + dealSvg() + ' Dealmaker: most points from trades and pickups in a completed season, shown next to the trophy and the points medal across the site.</p>';
     h += '<p class="hint">Points count only in weeks the player was in the starting lineup (not bench or IR) for the manager who brought him in, ' +
       "and stop once he was dropped or traded away. Pickups are waiver claims and free-agent adds. Playoff weeks count only for teams still alive in the winners' bracket.</p>";
     return h + "</div>";
