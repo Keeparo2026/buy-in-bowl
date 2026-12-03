@@ -1516,3 +1516,11 @@ body::after {
 .crew-badge.spoon-badge { background: #8A6A4A; box-shadow: 0 4px 12px rgba(80, 56, 32, 0.3); }
 .sp-honors .deal, .sp-honors .spoon { width: 0.95rem; height: 0.95rem; }
 .sp-honors span:has(.spoon) { background: rgba(138, 106, 74, 0.12); color: #6B4F33; }
+
+/* Draft board play button and today's-rosters view */
+.dr-legend .dr-play { margin-left: auto; display: inline-flex; align-items: center; gap: 0.45rem; font: 600 0.8rem var(--font); color: #fff; background: var(--ink); border: 0; border-radius: 999px; padding: 0.5rem 0.95rem 0.5rem 0.75rem; cursor: pointer; transition: transform .15s, background .15s; }
+.dr-legend .dr-play:hover, .dr-legend .dr-play:focus-visible { background: var(--accent-deep); outline: none; transform: translateY(-1px); }
+.dr-legend .dr-play svg { width: 0.95rem; height: 0.95rem; fill: currentColor; }
+.dr-legend { flex-wrap: wrap; }
+.dr-now .dr-cell.dr-moved { box-shadow: inset 0 0 0 1.5px rgba(169, 121, 28, 0.6); }
+.dr-now .dr-gap { background: transparent; }
