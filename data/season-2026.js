@@ -345,6 +345,44 @@ window.SEASONS[2026] = {
     }
   ],
 
+  /* Trade tracker: players a manager brought in (trade or waiver/free agent) and the points they scored
+     in that manager's starting lineup until dropped or traded away. Playoff weeks count only while alive. */
+  tradeTracker: {
+    throughWeek: 12,
+    managers: [
+      { m: "gin", team: "Gin&Jukes", trades: 1, pickups: 31, ptsTrades: 24.8, ptsPickups: 347.46, best: { name: "Vikings D/ST", pts: 54, via: "pickup" } },
+      { m: "ceedee", team: "Cee Dees TeeDees", trades: 2, pickups: 32, ptsTrades: 96.7, ptsPickups: 510.44, best: { name: "Jayden Daniels", pts: 130.72, via: "pickup" } },
+      { m: "nathan", team: "Luckyballzz7", trades: 0, pickups: 20, ptsTrades: 0, ptsPickups: 165.82, best: { name: "Texans D/ST", pts: 35, via: "pickup" } },
+      { m: "johannes", team: "Handegg United", trades: 3, pickups: 54, ptsTrades: 230.4, ptsPickups: 492.22, best: { name: "Trevor Lawrence", pts: 151.02, via: "pickup" } },
+      { m: "hutmess", team: "HutMessXpress", trades: 0, pickups: 6, ptsTrades: 0, ptsPickups: 241.08, best: { name: "Jordan Love", pts: 134.98, via: "pickup" } },
+      { m: "dinner", team: "Take Me To Dinner First", trades: 0, pickups: 33, ptsTrades: 0, ptsPickups: 303.5, best: { name: "Braelon Allen", pts: 68.2, via: "pickup" } },
+      { m: "isaac", team: "Rush Mode Isaac", trades: 0, pickups: 15, ptsTrades: 0, ptsPickups: 342.8, best: { name: "Kirk Cousins", pts: 68.1, via: "pickup" } },
+      { m: "tush", team: "TUSH PUSH", trades: 2, pickups: 17, ptsTrades: 220.86, ptsPickups: 220.72, best: { name: "Puka Nacua", pts: 128.7, via: "trade" } },
+      { m: "twerk", team: "Twerk", trades: 0, pickups: 14, ptsTrades: 0, ptsPickups: 123.92, best: { name: "Spencer Shrader", pts: 58, via: "pickup" } },
+      { m: "julius", team: "Julius's Juicemen", trades: 4, pickups: 35, ptsTrades: 389.26, ptsPickups: 516.94, best: { name: "Bucky Irving", pts: 159.7, via: "trade" } }
+    ],
+    deals: [
+      { week: 11, sides: [
+        { m: "tush", team: "TUSH PUSH", got: [["Patrick Mahomes", "QB", 7.16]] },
+        { m: "julius", team: "Julius's Juicemen", got: [["Sam LaPorta", "TE", 20.1]] } ] },
+      { week: 9, sides: [
+        { m: "ceedee", team: "Cee Dees TeeDees", got: [["Bhayshul Tuten", "RB", 34.5], ["Rashee Rice", "WR", 18.1]] },
+        { m: "johannes", team: "Handegg United", got: [["Amon-Ra St. Brown", "WR", 66.7], ["Saquon Barkley", "RB", 22.4]] } ] },
+      { week: 8, sides: [
+        { m: "gin", team: "Gin&Jukes", got: [["Colston Loveland", "TE", 24.8]] },
+        { m: "johannes", team: "Handegg United", got: [["Ollie Gordon II", "RB", 35], ["Denzel Boston", "WR", 0]] } ] },
+      { week: 5, sides: [
+        { m: "ceedee", team: "Cee Dees TeeDees", got: [["Jalen Hurts", "QB", 0], ["DeVonta Smith", "WR", 44.1]] },
+        { m: "julius", team: "Julius's Juicemen", got: [["Patrick Mahomes", "QB", 34.96], ["Mike Evans", "WR", 22.8]] } ] },
+      { week: 4, sides: [
+        { m: "tush", team: "TUSH PUSH", got: [["Puka Nacua", "WR", 128.7], ["Blake Corum", "RB", 85]] },
+        { m: "julius", team: "Julius's Juicemen", got: [["Kyren Williams", "RB", 112.3], ["Ladd McConkey", "WR", 0]] } ] },
+      { week: 4, sides: [
+        { m: "johannes", team: "Handegg United", got: [["Nico Collins", "WR", 106.3]] },
+        { m: "julius", team: "Julius's Juicemen", got: [["Bucky Irving", "RB", 159.7], ["Dalton Kincaid", "TE", 39.4]] } ] }
+    ]
+  }, // end tradeTracker
+
   trades: [
     // { date: "", teams: ["", ""], gave: "", got: "", verdict: "" }
   ],
