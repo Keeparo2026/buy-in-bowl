@@ -1548,6 +1548,79 @@
       }).join("") + "</div>";
   }
 
+  /* --- Trade tracker: points from players brought in by trade or waiver/free agency --- */
+  function renderTrades() {
+    var h = '<div class="wrap page trades-page">';
+    h += '<div class="page-head"><h1 class="page-title">Trade Tracker</h1>' +
+      '<p class="page-kicker">Every trade and pickup, and what it was worth: points the new arrivals scored in the starting lineup, ' +
+      'counted only until they were dropped or traded away.</p></div>';
+    var ys = years().filter(function (y) { return (S[y] || {}).tradeTracker; }).sort(function (a, b) { return b - a; });
+    if (!ys.length) return h + nothing("No trades on file yet.") + "</div>";
+    var who = function (id, team) {
+      var mm = id ? mgr(id) : {};
+      return '<div class="cwho"' + (id ? ' data-profile="' + esc(id) + '"' : "") + ">" +
+        (has(mm.face || mm.avatar) ? '<img class="avatar" src="' + esc(mm.face || mm.avatar) + '" alt="">' : "") +
+        '<span class="mtxt"><span class="mname">' + esc(mm.name || team) + (id ? flagFor(id) : "") + "</span>" +
+        '<span class="mteam">' + esc(team) + "</span></span></div>";
+    };
+    h += '<style>' +
+      '.tt-table td.num,.tt-table th.num{white-space:nowrap}.tt-table .tt-tot{font-family:var(--display);font-size:17px;letter-spacing:.02em;color:var(--accent-deep)}' +
+      '.tt-s{display:none}.tt-best{font-size:12px;color:var(--ink-2);white-space:nowrap}.tt-best small{display:block;color:var(--muted);font-size:11px}' +
+      '.tt-deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:12px}' +
+      '.tt-deal{background:var(--card);border:1px solid var(--line);border-radius:var(--r,16px);padding:12px 14px 6px}' +
+      '.tt-wk{font-size:11px;font-weight:600;color:var(--muted);margin-bottom:6px}' +
+      '.tt-side{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}' +
+      '.tt-side .cwho{flex:1;min-width:0}.tt-got{font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.5}' +
+      '.tt-got span{white-space:nowrap}.tt-got b{font-weight:600;color:var(--ink)}' +
+      '.tt-pts{flex:none;text-align:right;font-family:var(--display);font-size:20px;letter-spacing:.02em;color:var(--ink-2)}' +
+      '.tt-side.win .tt-pts{color:var(--accent-deep)}.tt-tag{display:block;font-family:inherit;font-size:10px;font-weight:600;letter-spacing:0;color:var(--accent-deep)}' +
+      '.tt-side:not(.win) .tt-tag{color:var(--muted)}' +
+      '@media (max-width:640px){.tt-deals{grid-template-columns:1fr}.tt-bm,.tt-l,.tt-table th:first-child,.tt-table td:first-child{display:none}' +
+      '.tt-s{display:inline}.tt-table th,.tt-table td{padding:.6rem .35rem;font-size:13px}.tt-table th,.tt-table th.num{font-size:11px;white-space:normal;line-height:1.25}.tt-table .mteam{display:none}.tt-table .tt-tot{font-size:15px}}' +
+      '</style>';
+    ys.forEach(function (y) {
+      var tt = S[y].tradeTracker, done = (S[y].playoffs || {}).games && S[y].playoffs.games.some(function (g) { return g.round === "Final" && g.winner; });
+      h += '<section class="block"><h2 class="sec">' + y + (done ? "" : " &middot; through week " + esc(tt.throughWeek)) + "</h2>";
+      var rows = (tt.managers || []).map(function (r) { r.tot = (+r.ptsTrades || 0) + (+r.ptsPickups || 0); return r; })
+        .sort(function (a, b) { return b.tot - a.tot; });
+      h += '<div class="table-scroll"><table class="champs-table tt-table"><thead><tr><th class="num">#</th><th>Manager</th>' +
+        '<th class="num">Trades</th><th class="num">Pickups</th><th class="num"><span class="tt-l">Pts from trades</span><span class="tt-s">Trade pts</span></th><th class="num"><span class="tt-l">Pts from pickups</span><span class="tt-s">Pickup pts</span></th>' +
+        '<th class="num">Total</th><th class="tt-bm">Best move</th></tr></thead><tbody>';
+      rows.forEach(function (r, i) {
+        h += '<tr><td class="num">' + (i + 1) + "</td><td>" + who(r.m, r.team) + '</td><td class="num">' + r.trades +
+          '</td><td class="num">' + r.pickups + '</td><td class="num">' + num(r.ptsTrades, 1) + '</td><td class="num">' + num(r.ptsPickups, 1) +
+          '</td><td class="num"><span class="tt-tot">' + num(r.tot, 1) + '</span></td><td class="tt-bm">' +
+          (r.best && r.best.pts ? '<div class="tt-best">' + esc(r.best.name) + " <b>" + num(r.best.pts, 1) + "</b><small>via " + esc(r.best.via) + "</small></div>" : '<span class="hint">–</span>') +
+          "</td></tr>";
+      });
+      h += "</tbody></table></div>";
+      var deals = (tt.deals || []).slice().sort(function (a, b) { return b.week - a.week; });
+      if (deals.length) {
+        h += '<h3 class="sub" style="margin:22px 0 0;font-size:15px">All ' + deals.length + " trades</h3><div class=\"tt-deals\">";
+        deals.forEach(function (d) {
+          var sides = d.sides.map(function (s) { s.pts = s.got.reduce(function (t, p) { return t + (+p[2] || 0); }, 0); return s; });
+          var top = Math.max.apply(null, sides.map(function (s) { return s.pts; }));
+          var low = Math.min.apply(null, sides.map(function (s) { return s.pts; }));
+          h += '<div class="tt-deal"><div class="tt-wk">Week ' + esc(d.week) + "</div>";
+          sides.forEach(function (s) {
+            var win = s.pts === top && top > low;
+            h += '<div class="tt-side' + (win ? " win" : "") + '"><div style="flex:1;min-width:0">' + who(s.m, s.team) +
+              '<div class="tt-got">Got ' + s.got.map(function (p) {
+                return "<span>" + esc(p[0]) + (p[1] ? " <small>" + esc(p[1]) + "</small>" : "") + " <b>" + num(p[2], 1) + "</b></span>";
+              }).join(", ") + "</div></div>" +
+              '<div class="tt-pts">' + num(s.pts, 1) + '<span class="tt-tag">' + (win ? "Won by " + num(top - low, 1) : top === low ? "Even" : "") + "</span></div></div>";
+          });
+          h += "</div>";
+        });
+        h += "</div>";
+      } else h += '<p class="hint">No trades this season.</p>';
+      h += "</section>";
+    });
+    h += '<p class="hint">Points count only in weeks the player was in the starting lineup (not bench or IR) for the manager who brought him in, ' +
+      "and stop once he was dropped or traded away. Pickups are waiver claims and free-agent adds. Playoff weeks count only for teams still alive in the winners' bracket.</p>";
+    return h + "</div>";
+  }
+
   function renderShame() {
     var h = '<div class="wrap page shame-page">';
     h += '<div class="page-head"><h1 class="page-title">Wall of Shame</h1>' +
@@ -2958,7 +3031,7 @@
   var current = "home";
 
   function render(route, keepScroll) {
-    current = ["table", "champions", "shame", "records", "stats", "drafts", "former", "h2h"].indexOf(route) !== -1 ? route : "home";
+    current = ["table", "champions", "shame", "records", "stats", "drafts", "former", "h2h", "trades"].indexOf(route) !== -1 ? route : "home";
     root.innerHTML = current === "table" ? renderTable() :
                      current === "champions" ? renderChampions() :
                      current === "shame" ? renderShame() :
@@ -2966,6 +3039,7 @@
                      current === "drafts" ? renderDrafts() :
                      current === "former" ? renderFormer() :
                      current === "h2h" ? renderH2H() :
+                     current === "trades" ? renderTrades() :
                      current === "records" ? renderRecords() : renderLanding();
     document.querySelectorAll("#nav [data-route]").forEach(function (b) {
       if (b.getAttribute("data-route") === current) b.setAttribute("aria-current", "page");
@@ -2986,7 +3060,7 @@
     var hh = location.hash || "";
     return /#\/table/.test(hh) ? "table" : /#\/champions/.test(hh) ? "champions" :
            /#\/records/.test(hh) ? "records" : /#\/shame/.test(hh) ? "shame" :
-           /#\/stats/.test(hh) ? "stats" : /#\/drafts/.test(hh) ? "drafts" : /#\/former/.test(hh) ? "former" : /#\/h2h/.test(hh) ? "h2h" : "home";
+           /#\/stats/.test(hh) ? "stats" : /#\/drafts/.test(hh) ? "drafts" : /#\/former/.test(hh) ? "former" : /#\/h2h/.test(hh) ? "h2h" : /#\/trades/.test(hh) ? "trades" : "home";
   }
 
   document.addEventListener("click", function (e) {
@@ -3049,6 +3123,7 @@
       '<button type="button" data-route="records">Records</button>' +
       '<button type="button" data-route="table">All-time</button>' +
       '<button type="button" data-route="h2h">H2H</button>' +
+      '<button type="button" data-route="trades">Trades</button>' +
       '<button type="button" data-route="stats">Stats</button>' +
       '<button type="button" data-route="drafts">Drafts</button>' +
       '<button type="button" data-route="former">Former</button>';
