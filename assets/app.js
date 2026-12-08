@@ -1228,6 +1228,10 @@
         sched[w.week] = w.matchups.map(function (m) { return [teamManager(y, m.home), teamManager(y, m.away)]; });
       }
     });
+    var up = (S[y] || {}).upcoming;
+    if (up && up.week > played && up.week <= reg && !sched[up.week] && (up.matchups || []).length) {
+      sched[up.week] = up.matchups.map(function (m) { return [teamManager(y, m.home), teamManager(y, m.away)]; });
+    }
     var knownSched = Object.keys(sched).length === reg - played;
 
     var R = rng(9001 + played * 131), N = 10000;
@@ -1264,7 +1268,7 @@
     var out = {
       rows: ids.map(function (id) {
         return { id: id, w: t[id].w, l: t[id].l, po: res[id].po / N, bye: res[id].bye / N, pw: res[id].wins / N };
-      }).sort(function (a, b) { return b.po - a.po || b.bye - a.bye; }),
+      }).sort(function (a, b) { return b.po - a.po || b.bye - a.bye || b.pw - a.pw || b.w - a.w || t[b.id].pf - t[a.id].pf; }),
       byWins: byWins, spots: spots, reg: reg, played: played, knownSched: knownSched
     };
     oddsCache[key] = out;
