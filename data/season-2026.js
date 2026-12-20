@@ -15,7 +15,7 @@ window.SEASONS[2026] = {
   champion: null,      // { team: "", manager: "", record: "", note: "" }
   runnerUp: null,      // { team: "", manager: "" }
   lastPlace: null,     // { team: "", manager: "", punishment: "" }
-  pointsLeader: null,  // { team: "", manager: "", points: 0 } — most points, regular season
+  pointsLeader: { team: "Gin&Jukes", manager: "gin", points: 1651.02 },  // Most points, regular season
 
   recap: "", // one or two sentences, written at the end
 
@@ -27,20 +27,20 @@ window.SEASONS[2026] = {
   },
   /* Draft board: order = round 1 slots 1-10 (snake draft), picks = one line per team, rounds 1-15,
      each pick ["Player", "POS NFL"]; ["", ""] marks a missed pick */
-  /* Rosters today, for the draft board's play button (Yahoo, Dec 2, after week 12) */
+  /* Rosters today, for the draft board's play button (Yahoo, Dec 20, after week 14) */
   rosterNow: {
-    asOf: "after week 12",
+    asOf: "after week 14",
     teams: {
-      gin: [["Caleb Williams", "QB CHI"], ["Jahmyr Gibbs", "RB DET"], ["Josh Jacobs", "RB GB"], ["Jameson Williams", "WR DET"], ["Josh Cameron", "WR JAX"], ["Hunter Henry", "TE NE"], ["Chuba Hubbard", "RB CAR"], ["Denzel Boston", "WR CLE"], ["Garrett Wilson", "WR NYJ"], ["Jordan Mason", "RB MIN"], ["Colston Loveland", "TE CHI"], ["Parker Washington", "WR JAX"], ["Joe Milton", "QB PHI"], ["Lamar Jackson", "QB BAL"], ["Ka'imi Fairbairn", "K HOU"], ["Vikings", "DEF MIN"]],
-      hutmess: [["Jordan Love", "QB GB"], ["Chase Brown", "RB CIN"], ["Tony Pollard", "RB TEN"], ["George Pickens", "WR DAL"], ["Jaxon Smith-Njigba", "WR SEA"], ["Isaiah Likely", "TE NYG"], ["Jaylen Warren", "RB PIT"], ["Cam Ward", "QB TEN"], ["Malik Washington", "WR MIA"], ["Devin Singletary", "RB NYG"], ["Courtland Sutton", "WR DEN"], ["Davante Adams", "WR LAR"], ["Cam Little", "K JAX"], ["Harrison Butker", "K KC"], ["49ers", "DEF SF"]],
-      isaac: [["Jared Goff", "QB DET"], ["Cam Skattebo", "RB NYG"], ["Bijan Robinson", "RB ATL"], ["Deebo Samuel Sr.", "WR SF"], ["DeMario Douglas", "WR NE"], ["Brock Bowers", "TE LV"], ["Rhamondre Stevenson", "RB NE"], ["DK Metcalf", "WR PIT"], ["Travis Kelce", "TE KC"], ["Samaje Perine", "RB CIN"], ["Mike Gesicki", "TE CIN"], ["Keenan Allen", "WR SF"], ["Kirk Cousins", "QB MIN"], ["Drew Stevens", "K WAS"], ["Bills", "DEF BUF"]],
-      dinner: [["Sam Darnold", "QB SEA"], ["D'Andre Swift", "RB CHI"], ["Kenneth Walker III", "RB KC"], ["Ja'Marr Chase", "WR CIN"], ["Drake London", "WR ATL"], ["Kyle Pitts Sr.", "TE ATL"], ["Jacory Croskey-Merritt", "RB WAS"], ["Quinshon Judkins", "RB CLE"], ["Brenton Strange", "TE JAX"], ["Breece Hall", "RB NYJ"], ["Brock Purdy", "QB SF"], ["Stefon Diggs", "WR WAS"], ["Carnell Tate", "WR TEN"], ["Drake Maye", "QB NE"], ["Evan McPherson", "K CIN"], ["Texans", "DEF HOU"]],
-      julius: [["Dak Prescott", "QB DAL"], ["Kyren Williams", "RB LAR"], ["Bucky Irving", "RB TB"], ["Matthew Golden", "WR GB"], ["Mike Evans", "WR SF"], ["Sam LaPorta", "TE DET"], ["Omarion Hampton", "RB LAC"], ["Rome Odunze", "WR CHI"], ["Emmett Johnson", "RB KC"], ["Khalil Shakir", "WR BUF"], ["Dalton Kincaid", "TE BUF"], ["Jakobi Meyers", "WR JAX"], ["Tyler Shough", "QB NO"], ["De'Von Achane", "RB MIA"], ["Jake Bates", "K DET"], ["Eagles", "DEF PHI"]],
-      tush: [["Patrick Mahomes", "QB KC"], ["Christian McCaffrey", "RB SF"], ["David Montgomery", "RB HOU"], ["DJ Moore", "WR BUF"], ["Luther Burden III", "WR CHI"], ["George Kittle", "TE SF"], ["Blake Corum", "RB LAR"], ["Derrick Henry", "RB BAL"], ["Bryce Young", "QB CAR"], ["KC Concepcion Jr.", "WR CLE"], ["Emeka Egbuka", "WR TB"], ["Kyle Monangai", "RB CHI"], ["Konata Mumpfield", "WR LAR"], ["Puka Nacua", "WR LAR"], ["Tyler Bass", "K BUF"], ["Jaguars", "DEF JAX"]],
-      ceedee: [["Jayden Daniels", "QB WAS"], ["Jonah Coleman", "RB DEN"], ["Chris Rodriguez Jr.", "RB JAX"], ["Malik Nabers", "WR NYG"], ["DeVonta Smith", "WR PHI"], ["Trey McBride", "TE ARI"], ["Tyler Allgeier", "RB ARI"], ["Bhayshul Tuten", "RB JAX"], ["Ladd McConkey", "WR LAC"], ["Jordyn Tyson", "WR NO"], ["Rashee Rice", "WR KC"], ["Jaylen Waddle", "WR DEN"], ["Dalton Schultz", "TE HOU"], ["Brandon Aubrey", "K DAL"], ["Broncos", "DEF DEN"]],
-      johannes: [["Trevor Lawrence", "QB JAX"], ["Ollie Gordon II", "RB MIA"], ["Zach Charbonnet", "RB SEA"], ["CeeDee Lamb", "WR DAL"], ["Amon-Ra St. Brown", "WR DET"], ["Harold Fannin Jr.", "TE CLE"], ["Nico Collins", "WR HOU"], ["C.J. Stroud", "QB HOU"], ["Saquon Barkley", "RB PHI"], ["Ashton Jeanty", "RB LV"], ["Justice Hill", "RB BAL"], ["Brandon Aiyuk", "WR WAS"], ["Jeremiyah Love", "RB ARI"], ["Jason Myers", "K SEA"], ["Buccaneers", "DEF TB"], ["Seahawks", "DEF SEA"]],
-      twerk: [["Josh Allen", "QB BUF"], ["Javonte Williams", "RB DAL"], ["Travis Etienne Jr.", "RB NO"], ["Justin Jefferson", "WR MIN"], ["Christian Watson", "WR GB"], ["T.J. Hockenson", "TE MIN"], ["Tetairoa McMillan", "WR CAR"], ["Tyler Warren", "TE IND"], ["Aaron Jones Sr.", "RB MIN"], ["Jalen Coker", "WR CAR"], ["Jadarian Price", "RB SEA"], ["Jake Elliott", "K PHI"], ["Spencer Shrader", "K IND"], ["Rams", "DEF LAR"], ["Bengals", "DEF CIN"]],
-      nathan: [["Joe Burrow", "QB CIN"], ["James Cook III", "RB BUF"], ["Rico Dowdle", "RB PIT"], ["Josh Downs", "WR KC"], ["Chris Olave", "WR NO"], ["Tucker Kraft", "TE GB"], ["Tee Higgins", "WR CIN"], ["Michael Mayer", "TE LV"], ["Jonathan Taylor", "RB IND"], ["Zay Flowers", "WR BAL"], ["Kenny Gainwell", "RB TB"], ["Kaelon Black", "RB SF"], ["Corey Kiner", "RB NE"], ["TreVeyon Henderson", "RB NE"], ["Eddy Pineiro", "K SF"], ["Giants", "DEF NYG"]]
+      gin: [["Anthony Richardson Sr.", "QB IND"], ["Chuba Hubbard", "RB CAR"], ["Josh Jacobs", "RB GB"], ["Garrett Wilson", "WR NYJ"], ["Parker Washington", "WR JAX"], ["Tommy Tremble", "TE CAR"], ["Jahmyr Gibbs", "RB DET"], ["Caleb Williams", "QB CHI"], ["Jameson Williams", "WR DET"], ["Khalil Shakir", "WR BUF"], ["Jordan Mason", "RB MIN"], ["Colston Loveland", "TE CHI"], ["Lamar Jackson", "QB BAL"], ["Ka'imi Fairbairn", "K HOU"], ["Packers", "DEF GB"], ["Vikings", "DEF MIN"]],
+      hutmess: [["Jordan Love", "QB GB"], ["Chase Brown", "RB CIN"], ["Tony Pollard", "RB TEN"], ["Jaxon Smith-Njigba", "WR SEA"], ["George Pickens", "WR DAL"], ["Isaiah Likely", "TE NYG"], ["Jaylen Warren", "RB PIT"], ["Caleb Douglas", "WR MIA"], ["Cam Ward", "QB TEN"], ["Malik Washington", "WR MIA"], ["Devin Singletary", "RB NYG"], ["Davante Adams", "WR LAR"], ["Cam Little", "K JAX"], ["Harrison Butker", "K KC"], ["49ers", "DEF SF"]],
+      isaac: [["Jared Goff", "QB DET"], ["Bijan Robinson", "RB ATL"], ["Rhamondre Stevenson", "RB NE"], ["DeMario Douglas", "WR NE"], ["DK Metcalf", "WR PIT"], ["Brock Bowers", "TE LV"], ["Travis Kelce", "TE KC"], ["RJ Harvey", "RB DEN"], ["Mike Gesicki", "TE CIN"], ["Samaje Perine", "RB CIN"], ["Cam Skattebo", "RB NYG"], ["Deebo Samuel Sr.", "WR SF"], ["Kirk Cousins", "QB MIN"], ["Drew Stevens", "K WAS"], ["Bills", "DEF BUF"]],
+      dinner: [["Brock Purdy", "QB SF"], ["Kenneth Walker III", "RB KC"], ["Breece Hall", "RB NYJ"], ["Ja'Marr Chase", "WR CIN"], ["Drake London", "WR ATL"], ["Kyle Pitts Sr.", "TE ATL"], ["Jacory Croskey-Merritt", "RB WAS"], ["D'Andre Swift", "RB CHI"], ["Sam Darnold", "QB SEA"], ["Quinshon Judkins", "RB CLE"], ["Brenton Strange", "TE JAX"], ["Stefon Diggs", "WR WAS"], ["Carnell Tate", "WR TEN"], ["Drake Maye", "QB NE"], ["Evan McPherson", "K CIN"], ["Texans", "DEF HOU"]],
+      julius: [["Dak Prescott", "QB DAL"], ["Omarion Hampton", "RB LAC"], ["Braelon Allen", "RB NYJ"], ["Matthew Golden", "WR GB"], ["Rome Odunze", "WR CHI"], ["Dalton Kincaid", "TE BUF"], ["Mike Evans", "WR SF"], ["Sam LaPorta", "TE DET"], ["Bucky Irving", "RB TB"], ["Fernando Mendoza", "QB LV"], ["Kyren Williams", "RB LAR"], ["Jakobi Meyers", "WR JAX"], ["Raheim Sanders", "RB CLE"], ["De'Von Achane", "RB MIA"], ["Jake Bates", "K DET"], ["Lions", "DEF DET"]],
+      tush: [["Bryce Young", "QB CAR"], ["Christian McCaffrey", "RB SF"], ["Blake Corum", "RB LAR"], ["Luther Burden III", "WR CHI"], ["DJ Moore", "WR BUF"], ["George Kittle", "TE SF"], ["KC Concepcion Jr.", "WR CLE"], ["Derrick Henry", "RB BAL"], ["Patrick Mahomes", "QB KC"], ["Emeka Egbuka", "WR TB"], ["Kyle Monangai", "RB CHI"], ["Kaelon Black", "RB SF"], ["Puka Nacua", "WR LAR"], ["Trey Smack", "K GB"], ["Steelers", "DEF PIT"], ["Jets", "DEF NYJ"]],
+      ceedee: [["Baker Mayfield", "QB TB"], ["Jonah Coleman", "RB DEN"], ["Bhayshul Tuten", "RB JAX"], ["Malik Nabers", "WR NYG"], ["DeVonta Smith", "WR PHI"], ["Trey McBride", "TE ARI"], ["Ladd McConkey", "WR LAC"], ["Jayden Daniels", "QB WAS"], ["Tyler Allgeier", "RB ARI"], ["Jordyn Tyson", "WR NO"], ["Rashee Rice", "WR KC"], ["Jaylen Waddle", "WR DEN"], ["Sean Tucker", "RB TB"], ["Cairo Santos", "K CHI"], ["Broncos", "DEF DEN"]],
+      johannes: [["C.J. Stroud", "QB HOU"], ["Zach Charbonnet", "RB SEA"], ["Saquon Barkley", "RB PHI"], ["Amon-Ra St. Brown", "WR DET"], ["Nico Collins", "WR HOU"], ["Harold Fannin Jr.", "TE CLE"], ["Ashton Jeanty", "RB LV"], ["Justice Hill", "RB BAL"], ["Trevor Lawrence", "QB JAX"], ["Ollie Gordon II", "RB MIA"], ["CeeDee Lamb", "WR DAL"], ["Jeremiyah Love", "RB ARI"], ["Will Reichard", "K MIN"], ["Seahawks", "DEF SEA"], ["Chiefs", "DEF KC"], ["Buccaneers", "DEF TB"]],
+      twerk: [["Josh Allen", "QB BUF"], ["Aaron Jones Sr.", "RB MIN"], ["Javonte Williams", "RB DAL"], ["Justin Jefferson", "WR MIN"], ["Christian Watson", "WR GB"], ["T.J. Hockenson", "TE MIN"], ["Tetairoa McMillan", "WR CAR"], ["Travis Etienne Jr.", "RB NO"], ["Tyler Warren", "TE IND"], ["Jalen Coker", "WR CAR"], ["Jadarian Price", "RB SEA"], ["Spencer Shrader", "K IND"], ["Jake Elliott", "K PHI"], ["Bears", "DEF CHI"], ["Rams", "DEF LAR"]],
+      nathan: [["Joe Burrow", "QB CIN"], ["James Cook III", "RB BUF"], ["Jonathan Taylor", "RB IND"], ["Zay Flowers", "WR BAL"], ["Tee Higgins", "WR CIN"], ["Tyler Higbee", "TE LAR"], ["Chris Olave", "WR NO"], ["Dylan Sampson", "RB CLE"], ["Josh Downs", "WR KC"], ["Rico Dowdle", "RB PIT"], ["Pat Bryant", "WR DEN"], ["Bo Nix", "QB DEN"], ["Cade Otton", "TE TB"], ["TreVeyon Henderson", "RB NE"], ["Chris Boswell", "K PIT"], ["Giants", "DEF NYG"]]
     }
   }, // end rosterNow
 
@@ -402,38 +402,38 @@ window.SEASONS[2026] = {
   /* Trade tracker: players a manager brought in (trade or waiver/free agent) and the points they scored
      in that manager's starting lineup until dropped or traded away. Playoff weeks count only while alive. */
   tradeTracker: {
-    throughWeek: 12,
+    throughWeek: 14,
     managers: [
-      { m: "gin", team: "Gin&Jukes", trades: 1, pickups: 31, ptsTrades: 24.8, ptsPickups: 347.46, best: { name: "Vikings D/ST", pts: 54, via: "pickup" } },
-      { m: "ceedee", team: "Cee Dees TeeDees", trades: 2, pickups: 32, ptsTrades: 96.7, ptsPickups: 510.44, best: { name: "Jayden Daniels", pts: 130.72, via: "pickup" } },
-      { m: "nathan", team: "Luckyballzz7", trades: 0, pickups: 20, ptsTrades: 0, ptsPickups: 165.82, best: { name: "Texans D/ST", pts: 35, via: "pickup" } },
-      { m: "johannes", team: "Handegg United", trades: 3, pickups: 54, ptsTrades: 230.4, ptsPickups: 492.22, best: { name: "Trevor Lawrence", pts: 151.02, via: "pickup" } },
-      { m: "hutmess", team: "HutMessXpress", trades: 0, pickups: 6, ptsTrades: 0, ptsPickups: 241.08, best: { name: "Jordan Love", pts: 134.98, via: "pickup" } },
-      { m: "dinner", team: "Take Me To Dinner First", trades: 0, pickups: 33, ptsTrades: 0, ptsPickups: 303.5, best: { name: "Braelon Allen", pts: 68.2, via: "pickup" } },
-      { m: "isaac", team: "Rush Mode Isaac", trades: 0, pickups: 15, ptsTrades: 0, ptsPickups: 342.8, best: { name: "Kirk Cousins", pts: 68.1, via: "pickup" } },
-      { m: "tush", team: "TUSH PUSH", trades: 2, pickups: 17, ptsTrades: 220.86, ptsPickups: 220.72, best: { name: "Puka Nacua", pts: 128.7, via: "trade" } },
-      { m: "twerk", team: "Twerk", trades: 0, pickups: 14, ptsTrades: 0, ptsPickups: 123.92, best: { name: "Spencer Shrader", pts: 58, via: "pickup" } },
-      { m: "julius", team: "Julius's Juicemen", trades: 4, pickups: 35, ptsTrades: 389.26, ptsPickups: 516.94, best: { name: "Bucky Irving", pts: 159.7, via: "trade" } }
+      { m: "gin", team: "Gin&Jukes", trades: 1, pickups: 36, ptsTrades: 24.8, ptsPickups: 439.66, best: { name: "Vikings D/ST", pts: 73, via: "pickup" } },
+      { m: "ceedee", team: "Cee Dees TeeDees", trades: 2, pickups: 35, ptsTrades: 124.6, ptsPickups: 617.3, best: { name: "Jayden Daniels", pts: 145.78, via: "pickup" } },
+      { m: "nathan", team: "Luckyballzz7", trades: 0, pickups: 31, ptsTrades: 0, ptsPickups: 229.32, best: { name: "Texans D/ST", pts: 35, via: "pickup" } },
+      { m: "johannes", team: "Handegg United", trades: 3, pickups: 58, ptsTrades: 284.7, ptsPickups: 629.54, best: { name: "Trevor Lawrence", pts: 164.58, via: "pickup" } },
+      { m: "hutmess", team: "HutMessXpress", trades: 0, pickups: 7, ptsTrades: 0, ptsPickups: 317.28, best: { name: "Jordan Love", pts: 159.74, via: "pickup" } },
+      { m: "dinner", team: "Take Me To Dinner First", trades: 0, pickups: 33, ptsTrades: 0, ptsPickups: 367.5, best: { name: "Braelon Allen", pts: 68.2, via: "pickup" } },
+      { m: "isaac", team: "Rush Mode Isaac", trades: 0, pickups: 16, ptsTrades: 0, ptsPickups: 391.3, best: { name: "Kirk Cousins", pts: 68.1, via: "pickup" } },
+      { m: "tush", team: "TUSH PUSH", trades: 2, pickups: 23, ptsTrades: 259.66, ptsPickups: 288.6, best: { name: "Puka Nacua", pts: 128.7, via: "trade" } },
+      { m: "twerk", team: "Twerk", trades: 0, pickups: 15, ptsTrades: 0, ptsPickups: 154.02, best: { name: "Spencer Shrader", pts: 64, via: "pickup" } },
+      { m: "julius", team: "Julius's Juicemen", trades: 4, pickups: 42, ptsTrades: 433.86, ptsPickups: 593.8, best: { name: "Bucky Irving", pts: 186.8, via: "trade" } }
     ],
     deals: [
       { week: 11, sides: [
-        { m: "tush", team: "TUSH PUSH", got: [["Patrick Mahomes", "QB", 7.16]] },
-        { m: "julius", team: "Julius's Juicemen", got: [["Sam LaPorta", "TE", 20.1]] } ] },
+        { m: "tush", team: "TUSH PUSH", got: [["Patrick Mahomes", "QB", 22.36]] },
+        { m: "julius", team: "Julius's Juicemen", got: [["Sam LaPorta", "TE", 28.2]] } ] },
       { week: 9, sides: [
-        { m: "ceedee", team: "Cee Dees TeeDees", got: [["Bhayshul Tuten", "RB", 34.5], ["Rashee Rice", "WR", 18.1]] },
-        { m: "johannes", team: "Handegg United", got: [["Amon-Ra St. Brown", "WR", 66.7], ["Saquon Barkley", "RB", 22.4]] } ] },
+        { m: "ceedee", team: "Cee Dees TeeDees", got: [["Bhayshul Tuten", "RB", 48.4], ["Rashee Rice", "WR", 18.1]] },
+        { m: "johannes", team: "Handegg United", got: [["Amon-Ra St. Brown", "WR", 96], ["Saquon Barkley", "RB", 28]] } ] },
       { week: 8, sides: [
         { m: "gin", team: "Gin&Jukes", got: [["Colston Loveland", "TE", 24.8]] },
-        { m: "johannes", team: "Handegg United", got: [["Ollie Gordon II", "RB", 35], ["Denzel Boston", "WR", 0]] } ] },
+        { m: "johannes", team: "Handegg United", got: [["Ollie Gordon II", "RB", 39.6], ["Denzel Boston", "WR", 0]] } ] },
       { week: 5, sides: [
-        { m: "ceedee", team: "Cee Dees TeeDees", got: [["Jalen Hurts", "QB", 0], ["DeVonta Smith", "WR", 44.1]] },
-        { m: "julius", team: "Julius's Juicemen", got: [["Patrick Mahomes", "QB", 34.96], ["Mike Evans", "WR", 22.8]] } ] },
+        { m: "ceedee", team: "Cee Dees TeeDees", got: [["Jalen Hurts", "QB", 0], ["DeVonta Smith", "WR", 58.1]] },
+        { m: "julius", team: "Julius's Juicemen", got: [["Patrick Mahomes", "QB", 34.96], ["Mike Evans", "WR", 30.2]] } ] },
       { week: 4, sides: [
-        { m: "tush", team: "TUSH PUSH", got: [["Puka Nacua", "WR", 128.7], ["Blake Corum", "RB", 85]] },
-        { m: "julius", team: "Julius's Juicemen", got: [["Kyren Williams", "RB", 112.3], ["Ladd McConkey", "WR", 0]] } ] },
+        { m: "tush", team: "TUSH PUSH", got: [["Puka Nacua", "WR", 128.7], ["Blake Corum", "RB", 108.6]] },
+        { m: "julius", team: "Julius's Juicemen", got: [["Kyren Williams", "RB", 114.3], ["Ladd McConkey", "WR", 0]] } ] },
       { week: 4, sides: [
-        { m: "johannes", team: "Handegg United", got: [["Nico Collins", "WR", 106.3]] },
-        { m: "julius", team: "Julius's Juicemen", got: [["Bucky Irving", "RB", 159.7], ["Dalton Kincaid", "TE", 39.4]] } ] }
+        { m: "johannes", team: "Handegg United", got: [["Nico Collins", "WR", 121.1]] },
+        { m: "julius", team: "Julius's Juicemen", got: [["Bucky Irving", "RB", 186.8], ["Dalton Kincaid", "TE", 39.4]] } ] }
     ]
   }, // end tradeTracker
 
