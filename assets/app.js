@@ -2001,6 +2001,41 @@
     return h;
   }
 
+  /* Streaks and schedule strength from our own weekly results: regular season,
+     every season whose regular season is complete. Ties share the record. */
+  function regRecords() {
+    var out = { ws: [], ls: [], hard: [], easy: [] };
+    years().forEach(function (y) {
+      var s = S[y] || {}, reg = (((s.playoffs || {}).weeks || {}).Quarterfinals || 15) - 1;
+      if (weeksPlayed(y) < reg) return;
+      var res = {}, pa = {}, g = {};
+      (s.weeks || []).slice().sort(function (a, b) { return a.week - b.week; }).forEach(function (w) {
+        if (w.week > reg) return;
+        (w.matchups || []).forEach(function (m) {
+          if (!has(m.homeScore) || !has(m.awayScore)) return;
+          var hw = +m.homeScore > +m.awayScore;
+          (res[m.home] = res[m.home] || []).push(hw); (res[m.away] = res[m.away] || []).push(!hw);
+          pa[m.home] = (pa[m.home] || 0) + (+m.awayScore); pa[m.away] = (pa[m.away] || 0) + (+m.homeScore);
+          g[m.home] = (g[m.home] || 0) + 1; g[m.away] = (g[m.away] || 0) + 1;
+        });
+      });
+      Object.keys(res).forEach(function (t) {
+        var id = teamManager(y, t), bw = 0, bl = 0, cw = 0, cl = 0;
+        res[t].forEach(function (won) { cw = won ? cw + 1 : 0; cl = won ? 0 : cl + 1; bw = Math.max(bw, cw); bl = Math.max(bl, cl); });
+        out.ws.push({ v: bw, id: id, y: y }); out.ls.push({ v: bl, id: id, y: y });
+        out.hard.push({ v: pa[t] / g[t], id: id, y: y }); out.easy.push({ v: -pa[t] / g[t], id: id, y: y });
+      });
+    });
+    function best(list) {
+      if (!list.length) return null;
+      var top = Math.max.apply(null, list.map(function (r) { return Math.round(r.v * 100); }));
+      var hits = list.filter(function (r) { return Math.round(r.v * 100) === top; });
+      var ys = hits.map(function (r) { return String(r.y); }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      return { value: Math.abs(top / 100), manager: hits.map(function (r) { return r.id; }), when: ys.join(", ") };
+    }
+    return { winstreak: best(out.ws), losestreak: best(out.ls), hardsched: best(out.hard), easysched: best(out.easy) };
+  }
+
   function renderRecords() {
     var h = '<div class="wrap page">';
     h += '<div class="page-head"><h1 class="page-title">Records</h1>' +
@@ -2030,7 +2065,7 @@
     if (blow) h += recCard("Biggest blowout", blow.v, blow.id, blow.when, blow.d);
     if (clos) h += recCard("Closest game", clos.v, clos.id, clos.when, clos.d);
     h += "</div>";
-    h += '<p class="hint">Weekly scores are on file for every season. Streaks, moves and schedule strength for 2025 come from Yahoo\'s record book.</p></section>';
+    h += '<p class="hint">Weekly scores are on file for every season. Streaks and schedule strength are regular season only; moves for 2025 come from Yahoo\'s record book.</p></section>';
 
     /* --- season (completed seasons only) --- */
     var done = years().filter(isDone);
@@ -2049,8 +2084,9 @@
     h += '<section class="block"><h2 class="sec">Season</h2><div class="rc-grid">';
     if (mostW) h += recCard("Most wins", mostW.v, mostW.id, String(mostW.y), mostW.rec + " incl. playoffs", 0);
     if (mostL) h += recCard("Most losses", mostL.v, mostL.id, String(mostL.y), mostL.rec + " incl. playoffs", 0);
+    var rr = regRecords();
     ["winstreak", "losestreak"].forEach(function (k) {
-      var b = book(k);
+      var b = rr[k] || book(k);
       if (b) h += recCard(k === "winstreak" ? "Longest win streak" : "Longest losing streak", b.value, b.manager, b.when, b.detail, 0);
     });
     if (mostPf) h += recCard("Most points, regular season", mostPf.v, mostPf.id, String(mostPf.y), "");
@@ -2058,8 +2094,8 @@
     var mv = book("moves");
     if (mv) h += recCard("Most moves, season", mv.value, mv.manager, mv.when, mv.detail, 0);
     ["hardsched", "easysched"].forEach(function (k) {
-      var b = book(k);
-      if (b) h += recCard(k === "hardsched" ? "Hardest schedule" : "Easiest schedule", b.value, b.manager, b.when, b.detail);
+      var b = rr[k] || book(k);
+      if (b) h += recCard(k === "hardsched" ? "Hardest schedule" : "Easiest schedule", b.value, b.manager, b.when, "opponent points per game");
     });
     h += "</div></section>";
 
