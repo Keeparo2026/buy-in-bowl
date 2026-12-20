@@ -98,39 +98,37 @@ window.SEASONS[2026] = {
     { week: 10, order: ["Take Me To Dinner First", "Handegg United", "HutMessXpress", "TUSH PUSH", "Luckyballzz7", "Gin&Jukes", "Twerk", "Rush Mode Isaac", "Julius's Juicemen", "Cee Dees TeeDees"] },
     { week: 11, order: ["Take Me To Dinner First", "Handegg United", "Luckyballzz7", "HutMessXpress", "TUSH PUSH", "Gin&Jukes", "Julius's Juicemen", "Rush Mode Isaac", "Twerk", "Cee Dees TeeDees"] },
     { week: 12, order: ["Take Me To Dinner First", "Handegg United", "Luckyballzz7", "Gin&Jukes", "HutMessXpress", "TUSH PUSH", "Julius's Juicemen", "Twerk", "Rush Mode Isaac", "Cee Dees TeeDees"] },
-    { week: 13, order: ["Take Me To Dinner First", "Handegg United", "Gin&Jukes", "TUSH PUSH", "Luckyballzz7", "HutMessXpress", "Twerk", "Julius's Juicemen", "Rush Mode Isaac", "Cee Dees TeeDees"] }
+    { week: 13, order: ["Take Me To Dinner First", "Handegg United", "Gin&Jukes", "TUSH PUSH", "Luckyballzz7", "HutMessXpress", "Twerk", "Julius's Juicemen", "Rush Mode Isaac", "Cee Dees TeeDees"] },
+    { week: 14, order: ["Take Me To Dinner First", "Handegg United", "Gin&Jukes", "HutMessXpress", "Luckyballzz7", "TUSH PUSH", "Twerk", "Julius's Juicemen", "Rush Mode Isaac", "Cee Dees TeeDees"] }
   ],
 
-  // Standings, currently after week 13
+  // Standings, currently after week 14
   standings: [
-    { rank: 1, team: "Take Me To Dinner First", manager: "dinner", w: 10, l: 3, t: 0, pf: 1532.66 },
-    { rank: 2, team: "Handegg United", manager: "johannes", w: 9, l: 4, t: 0, pf: 1380.48 },
-    { rank: 3, team: "Gin&Jukes", manager: "gin", w: 7, l: 6, t: 0, pf: 1497.84 },
-    { rank: 4, team: "TUSH PUSH", manager: "tush", w: 7, l: 6, t: 0, pf: 1434.32 },
-    { rank: 5, team: "Luckyballzz7", manager: "nathan", w: 6, l: 7, t: 0, pf: 1504.88 },
-    { rank: 6, team: "HutMessXpress", manager: "hutmess", w: 6, l: 7, t: 0, pf: 1492.76 },
-    { rank: 7, team: "Twerk", manager: "twerk", w: 6, l: 7, t: 0, pf: 1412.72 },
-    { rank: 8, team: "Julius's Juicemen", manager: "julius", w: 6, l: 7, t: 0, pf: 1360.64 },
-    { rank: 9, team: "Rush Mode Isaac", manager: "isaac", w: 5, l: 8, t: 0, pf: 1337.50 },
-    { rank: 10, team: "Cee Dees TeeDees", manager: "ceedee", w: 3, l: 10, t: 0, pf: 1311.90 }
+    { rank: 1, team: "Take Me To Dinner First", manager: "dinner", w: 11, l: 3, t: 0, pf: 1639.04 },
+    { rank: 2, team: "Handegg United", manager: "johannes", w: 9, l: 5, t: 0, pf: 1495.24 },
+    { rank: 3, team: "Gin&Jukes", manager: "gin", w: 8, l: 6, t: 0, pf: 1651.02 },
+    { rank: 4, team: "HutMessXpress", manager: "hutmess", w: 7, l: 7, t: 0, pf: 1648.10 },
+    { rank: 5, team: "Luckyballzz7", manager: "nathan", w: 7, l: 7, t: 0, pf: 1627.96 },
+    { rank: 6, team: "TUSH PUSH", manager: "tush", w: 7, l: 7, t: 0, pf: 1534.80 },
+    { rank: 7, team: "Twerk", manager: "twerk", w: 7, l: 7, t: 0, pf: 1526.96 },
+    { rank: 8, team: "Julius's Juicemen", manager: "julius", w: 6, l: 8, t: 0, pf: 1449.58 },
+    { rank: 9, team: "Rush Mode Isaac", manager: "isaac", w: 5, l: 9, t: 0, pf: 1426.44 },
+    { rank: 10, team: "Cee Dees TeeDees", manager: "ceedee", w: 3, l: 11, t: 0, pf: 1392.56 }
   ],
 
   playoffs: {
     order: ["Quarterfinals", "Semifinals", "Final"],
     weeks: { Quarterfinals: 15, Semifinals: 16, Final: 17 },
-    byes: {},
+    byes: { Quarterfinals: ["Take Me To Dinner First", "Handegg United"] },
     thirdPlaceRound: "Third place",
     // { round: "Semifinals", home: "", away: "", homeScore: 0, awayScore: 0 }
     games: []
   },
 
   /* Next week's pairings, shown in the home ticker until the week is played */
-  upcoming: { week: 14, matchups: [
-    { home: "Handegg United", away: "Gin&Jukes" },
-    { home: "HutMessXpress", away: "Julius's Juicemen" },
-    { home: "TUSH PUSH", away: "Luckyballzz7" },
-    { home: "Rush Mode Isaac", away: "Take Me To Dinner First" },
-    { home: "Twerk", away: "Cee Dees TeeDees" }
+  upcoming: { week: 15, matchups: [
+    { home: "HutMessXpress", away: "Luckyballzz7" },
+    { home: "TUSH PUSH", away: "Gin&Jukes" }
   ] },
 
   /* Week by week. One entry per week.
@@ -377,6 +375,25 @@ window.SEASONS[2026] = {
         "Biggest blowout: Twerk over Luckyballzz7 by 78.94",
         "Closest game: Gin&Jukes over Cee Dees TeeDees by 5.46",
         "Take Me To Dinner First and Handegg United lock up the two first-round byes; four teams at 6-7 fight for the last spots"
+      ],
+      quotes: []
+    },
+    {
+      week: 14,
+      headline: "",
+      matchups: [
+        { home: "Handegg United", away: "Gin&Jukes", homeScore: 114.76, awayScore: 153.18 },
+        { home: "HutMessXpress", away: "Julius's Juicemen", homeScore: 155.34, awayScore: 88.94 },
+        { home: "TUSH PUSH", away: "Luckyballzz7", homeScore: 100.48, awayScore: 123.08 },
+        { home: "Rush Mode Isaac", away: "Take Me To Dinner First", homeScore: 88.94, awayScore: 106.38 },
+        { home: "Twerk", away: "Cee Dees TeeDees", homeScore: 114.24, awayScore: 80.66 }
+      ],
+      notes: [
+        "Winners: Gin&Jukes, HutMessXpress, Luckyballzz7, Take Me To Dinner First, Twerk",
+        "Top score: HutMessXpress 155.34",
+        "Biggest blowout: HutMessXpress over Julius's Juicemen by 66.40",
+        "Closest game: Take Me To Dinner First over Rush Mode Isaac by 17.44",
+        "Gin&Jukes take the regular-season points title by 2.92 over HutMessXpress; Twerk miss the playoffs on points at 7-7"
       ],
       quotes: []
     }
